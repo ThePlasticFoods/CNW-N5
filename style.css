@@ -1,0 +1,682 @@
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("./fonts/bebas-neue-1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/source-sans-8.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.muted {
+  color: #c2ccd4;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Typography & Buttons */
+.heading,
+.step-title,
+.bracket-heading,
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.heading {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  border-left: 3px solid #3fd1e7;
+  padding-left: 0.9rem;
+  display: inline-block;
+}
+
+.step-title {
+  font-size: 1.85rem;
+  color: #3fd1e7;
+  margin-bottom: 1.25rem;
+}
+
+.btn-tekken {
+  display: inline-block;
+  padding: 0.55rem 1.75rem;
+  background: #ff0055;
+  color: #fff;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  transform: skewX(-12deg);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-tekken span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.btn-tekken:hover {
+  background: #d10046;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #3fd1e7;
+}
+
+/* Desktop Corporate Bar & Navbar */
+.corp-bar {
+  background: #000;
+  padding: 0.45rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.corp-logo img {
+  height: 22px;
+  width: auto;
+}
+
+.corp-links {
+  display: flex;
+  gap: 1.5rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: #d6dde3;
+}
+
+.corp-links a:hover {
+  color: #ff0055;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid rgba(63, 209, 231, 0.25);
+  padding: 0.65rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.logo img {
+  height: 30px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+.nav-links span {
+  color: #ff0055;
+}
+
+.nav-links a:hover {
+  color: #ff0055;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c2ccd4;
+}
+
+.social-links a {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+}
+
+.social-links a:hover {
+  border-color: #3fd1e7;
+  color: #3fd1e7;
+}
+
+/* 1. Hero with Offline Background Video */
+.hero {
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.78));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2rem;
+}
+
+.hero-badge {
+  max-height: 92px;
+}
+
+.hero-logo {
+  max-width: min(480px, 85vw);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.hero-platforms {
+  max-width: 340px;
+  margin-top: 0.35rem;
+}
+
+/* 2. Spotlight */
+.spotlight {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(12, 34, 49, 0.82)),
+    url("./images/spotlight-bg.jpg") center/cover;
+  border-top: 2px solid #ff0055;
+}
+
+.story {
+  background: linear-gradient(180deg, #000, #0c2231, #000);
+}
+
+.fighter-img {
+  max-height: 380px;
+  margin: 0 auto;
+}
+
+.cyan-frame {
+  border: 2px solid #3fd1e7;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.cyan-frame video {
+  width: 100%;
+}
+
+/* 4. Game Modes Timeline (6 Modes + Videos) */
+.modes {
+  background: #08131d;
+}
+
+.mode-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  margin: 2rem 0 2.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.mode-timeline::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 7px;
+  height: 2px;
+  background: #3fd1e7;
+}
+
+.mode-step {
+  position: relative;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mode-step__label {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 2px;
+}
+
+.mode-step__label span {
+  color: #ff0055;
+  margin-left: 3px;
+}
+
+.mode-step.active .mode-step__label {
+  color: #3fd1e7;
+  border-color: #3fd1e7;
+}
+
+.mode-step__dot {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #3fd1e7;
+  background: #08131d;
+  z-index: 2;
+}
+
+.mode-step.active .mode-step__dot {
+  background: #3fd1e7;
+  box-shadow: 0 0 12px #3fd1e7;
+}
+
+.mode-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: #050c14;
+  border: 1px solid rgba(63, 209, 231, 0.3);
+  padding: 1.75rem;
+}
+
+.mode-card h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  color: #3fd1e7;
+  margin-bottom: 0.5rem;
+}
+
+/* 5. A Fighter For a New Generation (Full-bleed Video + Left Box) */
+.newgen {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.newgen-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.newgen-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 60%);
+}
+
+.newgen-inner {
+  position: relative;
+  z-index: 2;
+  padding: 3.5rem 0;
+}
+
+.newgen-box {
+  max-width: 470px;
+  background: rgba(10, 14, 20, 0.8);
+  padding: 2.25rem;
+}
+
+.bracket-heading {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+  line-height: 1.02;
+  padding: 0.45rem 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.bracket-heading::before,
+.bracket-heading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+}
+
+.bracket-heading::before {
+  top: 0;
+  left: 0;
+  border-top: 3px solid #ff0055;
+  border-left: 3px solid #ff0055;
+}
+
+.bracket-heading::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 3px solid #ff0055;
+  border-right: 3px solid #ff0055;
+}
+
+.newgen-box p {
+  color: #e1e8ee;
+  font-size: 0.98rem;
+}
+
+/* 6. Desktop Feature Showcase (Pink Skewed Banner + MP4 Video) */
+.features {
+  background: linear-gradient(180deg, #000, #0c2231);
+}
+
+.feature-showcase {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  align-items: start;
+}
+
+.feature-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.pink-banner {
+  background: #ff0055;
+  padding: 1.5rem 2.5rem;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  margin-right: -3rem;
+}
+
+.pink-banner h2 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-style: italic;
+  line-height: 0.98;
+  color: #fff;
+}
+
+.copy-box {
+  background: rgba(10, 18, 28, 0.92);
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: #d7e0e7;
+}
+
+.feature-media {
+  margin-top: 2.5rem;
+}
+
+/* 7. Editions & Purchase */
+.purchase {
+  background: #091824;
+  border-top: 2px solid #ff0055;
+}
+
+.editions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.edition-card {
+  background: #0c2231;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.edition-card h3 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.7rem;
+  font-style: italic;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.edition-badge {
+  font-size: 0.78rem;
+  color: #3fd1e7;
+  text-transform: uppercase;
+}
+
+.edition-card ul {
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: #c2ccd4;
+}
+
+.steps-box {
+  background: #050c14;
+  border: 1px solid rgba(63, 209, 231, 0.3);
+  padding: 1.75rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pill {
+  padding: 0.6rem 1.2rem;
+  background: #0c2231;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.pill.active {
+  background: #ff0055;
+  border-color: #ff0055;
+}
+
+/* Newsletter & Footer */
+.newsletter {
+  background: linear-gradient(135deg, #09131c, #1d0916);
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: #000;
+  border: 1px solid #3fd1e7;
+  color: #fff;
+}
+
+.checkbox-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #c2ccd4;
+}
+
+.link-cyan {
+  color: #3fd1e7;
+  text-decoration: underline;
+}
+
+.form-msg {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.footer {
+  background: #05080c;
+  padding: 3rem 0;
+  border-top: 1px solid rgba(63, 209, 231, 0.25);
+}
+
+.footer-platforms,
+.footer-links,
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-platforms img {
+  height: 28px;
+  width: auto;
+}
+
+.footer-brand img {
+  height: 26px;
+  width: auto;
+}
+
+.footer-links {
+  color: #3fd1e7;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+  .corp-links,
+  .nav-links,
+  .social-links {
+    display: none;
+  }
+  .mode-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mode-timeline::after,
+  .mode-step__dot {
+    display: none;
+  }
+  .editions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-2,
+  .grid-3,
+  .mode-card,
+  .feature-showcase {
+    grid-template-columns: 1fr;
+  }
+  .pink-banner {
+    margin-right: 0;
+    clip-path: none;
+  }
+  .feature-media {
+    margin-top: 1rem;
+  }
+}
